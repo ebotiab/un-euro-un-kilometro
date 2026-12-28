@@ -36,8 +36,8 @@ export function Story({ news }: { news: string | null }) {
         <h2>Tercer viaje, cuarta ambulancia</h2>
         <p>
           Near You ya ha hecho dos viajes como este y ha entregado tres ambulancias. Con esta serán
-          cuatro. Las dona la Fundación SSG, de Sevilla, y Near You se ocupa de llevarlas hasta la
-          frontera y entregarlas a sus contactos en Ucrania.
+          cuatro. Las dona la empresa SSG Vehículos, de Sevilla, y Near You se ocupa de llevarlas
+          hasta la frontera y entregarlas a sus contactos en Ucrania.
         </p>
         <p>
           En el último viaje fueron dos. Hubo una avería cerca de Chamonix, frenos recalentados en
