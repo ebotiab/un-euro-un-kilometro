@@ -34,7 +34,13 @@ export function PaymentDetails() {
         value={payment.bizum}
         copyLabel="el código de Bizum"
       >
-        Si tu banco no te deja escribir el concepto, avísanos por correo del importe y la fecha.
+        <p>
+          ¿Tu banco no te deja donar por Bizum a una ONG? Haz una transferencia con el concepto{' '}
+          {payment.concept}.
+        </p>
+        <p className="mt-2">
+          Si no te deja escribir el concepto, avísanos por correo del importe y la fecha.
+        </p>
       </Detail>
       <Detail
         label="Transferencia a Fundación Near You"
