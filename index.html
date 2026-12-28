@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Un euro, un kilómetro | Fundación Near You</title>
     <meta
       name="description"
-      content="Cuatro voluntarios llevamos una ambulancia a la frontera de Ucrania. Cada euro la hace avanzar un kilómetro."
+      content="Llevamos una ambulancia a la frontera de Ucrania. Cada euro la hace avanzar un kilómetro."
     />
     <meta name="theme-color" content="#121d28" />
     <link rel="icon" type="image/png" href="/icon.png" />
@@ -25,154 +25,7 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <header class="top">
-      <div class="wrap">
-        <a href="https://wenearyou.org"
-          ><img src="/logo-blanco.png" alt="Fundación Near You" width="384" height="130"
-        /></a>
-        <a class="button ghost" data-share href="https://wa.me/">Compartir</a>
-      </div>
-    </header>
-
-    <main>
-      <div class="wrap campaign">
-        <h1>Un euro, un kilómetro: llevemos una ambulancia a Ucrania</h1>
-
-        <div class="visual" id="map"></div>
-
-        <aside class="card" aria-label="Recaudación">
-          <p class="raised"><strong id="raised"></strong> <span id="goal"></span></p>
-          <progress id="progress" aria-label="Parte del objetivo recaudada"></progress>
-          <p id="status"></p>
-          <a class="button gold" id="card-donate" href="#donar">Donar ahora</a>
-          <a class="button navy" data-share href="https://wa.me/">Compartir por WhatsApp</a>
-          <p class="small">
-            El dinero llega directamente a la cuenta de la fundación. <span id="updated"></span>
-          </p>
-        </aside>
-
-        <div class="story">
-          <p class="organizer">
-            <img src="/icon.png" alt="" width="512" height="512" />
-            <span
-              ><strong>Fundación Near You</strong> organiza esta campaña. Registro de Fundaciones,
-              número 3043.</span
-            >
-          </p>
-
-          <section id="news" class="news" hidden>
-            <h2>Última novedad</h2>
-            <p id="news-text"></p>
-          </section>
-
-          <section>
-            <p class="lead">
-              El 1 de enero, mientras media España duerme la Nochevieja, saldremos de Barcelona al
-              volante de una ambulancia cargada de material médico. Nos esperan unos 2.605 km hasta
-              la frontera de Polonia con Ucrania, donde la entregaremos.
-            </p>
-            <p>
-              Te pedimos un euro por cada kilómetro. En el mapa, la línea dorada avanza con cada
-              donativo.
-            </p>
-            <p>
-              Ya lo hicimos una vez, con dos ambulancias. Hubo una avería cerca de Chamonix, frenos
-              recalentados en los Alpes y otra avería en la nieve, y
-              <a href="https://wenearyou.org/noticias/camino-a-ucrania-dos-ambulancias"
-                >las dos llegaron</a
-              >.
-            </p>
-          </section>
-
-          <section>
-            <h2>Quiénes la llevamos</h2>
-            <ul class="volunteers" id="volunteers"></ul>
-          </section>
-
-          <section>
-            <h2>A qué va cada euro</h2>
-            <ul class="expenses" id="expenses"></ul>
-            <p>
-              Son estimaciones del 24 de diciembre de 2026. Los gastos del viaje los paga la
-              fundación, y tu donativo los cubre. Si reunimos más, la diferencia irá al
-              <a href="https://wenearyou.org/proyectos/centro-ayuda-humanitaria-ucrania"
-                >centro de ayuda humanitaria</a
-              >
-              que apoya en Ucrania. A la vuelta publicaremos aquí las cuentas.
-            </p>
-          </section>
-        </div>
-      </div>
-
-      <section class="donate" id="donar">
-        <div class="wrap">
-          <div>
-            <h2>¿Cuántos kilómetros te apuntas?</h2>
-            <div class="amounts" id="amounts" role="group" aria-label="Importe"></div>
-            <p class="result" id="amount-result" aria-live="polite"></p>
-            <h3>Para desgravar</h3>
-            <p>
-              Pide tu certificado a <a href="mailto:info@wenearyou.org">info@wenearyou.org</a> con
-              tu nombre completo, tu DNI, el importe y la fecha. En el IRPF se deduce el 80&nbsp;%
-              de los primeros 250 € que dones en el año entre todas las entidades, y el 40&nbsp;%
-              del resto.
-              <span id="tax-deadline"
-                >Lo que llegue hasta el 31 de diciembre cuenta para la próxima declaración.</span
-              >
-            </p>
-          </div>
-
-          <dl class="payment">
-            <div>
-              <dt>Concepto, en los dos casos</dt>
-              <dd>
-                <strong>UCRANIA</strong>
-                <button type="button" data-copy="UCRANIA">Copiar</button>
-              </dd>
-              <dd>Así sabemos que tu donativo es para este viaje. Añade tu nombre si cabe.</dd>
-            </div>
-            <div>
-              <dt>Bizum, en la opción de donar a una ONG</dt>
-              <dd>
-                <strong>13457</strong>
-                <button type="button" data-copy="13457">Copiar</button>
-              </dd>
-              <dd>
-                Si tu banco no te deja escribir el concepto, avísanos por correo del importe y la
-                fecha.
-              </dd>
-            </div>
-            <div>
-              <dt>Transferencia a Fundación Near You</dt>
-              <dd>
-                <strong>ES11 0049 4288 1921 1403 1866</strong>
-                <button type="button" data-copy="ES1100494288192114031866">Copiar</button>
-              </dd>
-              <dd>
-                Puedes comprobar los datos en la web oficial,
-                <a href="https://wenearyou.org/donar">wenearyou.org/donar</a>.
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <p>Fundación Near You, CIF G21897772. <a href="https://wenearyou.org">wenearyou.org</a></p>
-        <p>
-          La cifra se actualiza a mano con lo que llega a la cuenta de la fundación con el concepto
-          UCRANIA, así que tu donativo puede tardar en aparecer.
-        </p>
-        <p>
-          Mapa: Natural Earth. Ruta: © colaboradores de
-          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
-        </p>
-      </div>
-    </footer>
-
-    <a class="button gold sticky" id="sticky-donate" hidden href="#donar">Donar ahora</a>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

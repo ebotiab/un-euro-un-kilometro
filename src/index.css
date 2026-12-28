@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Quicksand Variable', 'Trebuchet MS', sans-serif;
+  --color-navy: #121d28;
+  --color-navy-light: #24364a;
+  --color-gold: #e0b167;
+  --color-gold-light: #eac383;
+  --color-cream: #f6f1e7;
+  --color-sea: #0c151e;
+  --color-land: #24364a;
+  --color-ukraine: #2f5f94;
+  --shadow-card: 0 18px 40px -22px rgb(18 29 40 / 0.5);
+}
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-[17px] leading-relaxed font-medium text-[#1b2733] antialiased;
+  }
+
+  h1 {
+    @apply text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.12] font-bold text-balance text-navy;
+  }
+
+  h2 {
+    @apply text-[clamp(1.5rem,2.6vw,1.9rem)] leading-tight font-bold text-navy;
+  }
+
+  a:not([class]) {
+    @apply underline underline-offset-3;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-blue-600;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-5;
+}
+
+@utility button {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl px-6 py-3 text-center leading-tight font-bold transition-colors;
+}
+
+/* Barra de progreso: `bar bar-<color>`. */
+@utility bar {
+  @apply block w-full appearance-none overflow-hidden rounded-full border-0 bg-stone-200;
+  &::-webkit-progress-bar {
+    @apply bg-stone-200;
+  }
+  &::-webkit-progress-value {
+    @apply rounded-full bg-(--bar-color);
+  }
+  &::-moz-progress-bar {
+    @apply rounded-full bg-(--bar-color);
+  }
+}
+
+@utility bar-* {
+  --bar-color: --value(--color-*);
+}

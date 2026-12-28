@@ -23,7 +23,7 @@ Mientras no se haga esto, las comprobaciones se pasan pero la web no se publica:
 ## Añadir las fotos
 
 1. Recorta cada foto en cuadrado (640 × 640 px, `.jpg` o `.webp`), quítale los datos de ubicación y guárdala en `public/voluntarios/`.
-2. Pon el nombre del archivo en `photo`, dentro de `src/data/content.ts`.
+2. Pon el nombre del archivo en `photo`, dentro de `src/story/content.ts`.
 
 El repositorio es público. No subas fotos con la matrícula a la vista ni datos personales de donantes.
 
@@ -33,19 +33,25 @@ Necesita Node 22.18 o posterior.
 
 ```sh
 npm install
-npm run dev     # página en local
-npm run check   # formato, lint, pruebas y compilación
+npx playwright install chromium   # solo la primera vez, para las pruebas de navegador
+npm run dev                       # página en local
+npm run check                     # formato, lint, tipos, pruebas y compilación
 ```
 
-| Carpeta           | Qué contiene                                        |
-| ----------------- | --------------------------------------------------- |
-| `src/data/`       | Lo recaudado, los gastos, los voluntarios y el mapa |
-| `src/lib/`        | Funciones puras: validación, formato y desgravación |
-| `src/components/` | Cada parte de la página                             |
-| `scripts/`        | Actualización de lo recaudado                       |
-| `tests/`          | Pruebas de los datos y de las funciones             |
+React 19, TypeScript, Tailwind CSS 4 y Vite. Oxlint y Oxfmt para el código, Vitest y Playwright para las pruebas. La compilación deja la página ya dibujada en el HTML, así que se ve al instante y también sin JavaScript. El resultado (`dist/`) son archivos estáticos que sirven en cualquier alojamiento.
 
-Está hecho con Vite y TypeScript, sin framework ni cookies. Cada cambio en `main` pasa las comprobaciones y se publica en GitHub Pages.
+| Carpeta         | Qué contiene                                                    |
+| --------------- | --------------------------------------------------------------- |
+| `src/campaign/` | Lo recaudado (`campaign.json`), la tarjeta y el botón compartir |
+| `src/donate/`   | Importes, desgravación, Bizum y cuenta                          |
+| `src/map/`      | El mapa y el avance de la ambulancia                            |
+| `src/story/`    | La historia, los voluntarios y los gastos (`content.ts`)        |
+| `src/lib/`      | Formato de importes y fechas                                    |
+| `src/text.ts`   | Textos de la interfaz                                           |
+| `e2e/`          | Pruebas de navegador, en ordenador y en móvil                   |
+| `scripts/`      | Prerenderizado y actualización de lo recaudado                  |
+
+Las pruebas unitarias están junto al código que prueban. Cada cambio en `main` pasa las comprobaciones antes de publicarse en GitHub Pages.
 
 ## Créditos
 

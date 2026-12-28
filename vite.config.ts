@@ -1,9 +1,13 @@
-import { defineConfig, type Plugin } from 'vite';
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+import type { Plugin } from 'vite'
+import { defineConfig } from 'vitest/config'
 
-/** Dirección pública de la página. Solo hace falta para la imagen que enseña WhatsApp al compartir. */
-const siteUrl = process.env.SITE_URL ?? 'https://ebotiab.github.io/un-euro-un-kilometro/';
+// Dirección pública de la web, para compartirla y para la imagen que enseña WhatsApp. El CI la
+// calcula (.github/workflows/ci.yml); con un dominio propio basta con cambiar SITE_URL allí.
+const siteUrl = process.env.SITE_URL ?? 'https://ebotiab.github.io/un-euro-un-kilometro/'
 
-const csp = [
+const contentSecurityPolicy = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",
@@ -11,28 +15,33 @@ const csp = [
   "font-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
-].join('; ');
+].join('; ')
 
-/** Añade la política de seguridad (solo en producción) y las direcciones absolutas. */
-const htmlHead = (): Plugin => ({
-  name: 'html-head',
-  transformIndexHtml: (html, ctx) => ({
-    html: html.replaceAll('%SITE_URL%', siteUrl),
-    tags: ctx.server
-      ? []
-      : [
-          {
-            tag: 'meta',
-            attrs: { 'http-equiv': 'Content-Security-Policy', content: csp },
-            injectTo: 'head-prepend',
-          },
-        ],
-  }),
-});
+/** Completa la cabecera: la dirección pública y, en producción, la política de seguridad. */
+function documentHead(): Plugin {
+  return {
+    name: 'document-head',
+    transformIndexHtml: (html, { server }) => ({
+      html: html.replaceAll('%SITE_URL%', siteUrl),
+      tags: server
+        ? []
+        : [
+            {
+              tag: 'meta',
+              attrs: { 'http-equiv': 'Content-Security-Policy', content: contentSecurityPolicy },
+              injectTo: 'head-prepend',
+            },
+          ],
+    }),
+  }
+}
 
 export default defineConfig({
+  // Rutas relativas: la misma compilación sirve en GitHub Pages, en Vercel o en un dominio propio.
   base: './',
+  plugins: [react(), tailwindcss(), documentHead()],
+  define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl) },
   build: { assetsInlineLimit: 0 },
-  define: { __SITE_URL__: JSON.stringify(siteUrl) },
-  plugins: [htmlHead()],
-});
+  // Pruebas unitarias junto al código (*.test.ts). Las de navegador están en e2e/.
+  test: { include: ['src/**/*.test.ts'], environment: 'node' },
+})
