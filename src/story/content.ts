@@ -6,10 +6,10 @@ export interface Volunteer {
 }
 
 export const volunteers: Volunteer[] = [
-  { name: 'Enrique', role: 'Conduce hasta la frontera' },
-  { name: 'Edu', role: 'Conduce hasta la frontera' },
-  { name: 'Dani', role: 'Conduce hasta la frontera' },
-  { name: 'Diego', role: 'Ayuda a traerla desde Sevilla' },
+  { name: 'Enrique', role: 'Conduce hasta la frontera', photo: 'enrique.jpg' },
+  { name: 'Edu', role: 'Conduce hasta la frontera', photo: 'edu.jpg' },
+  { name: 'Dani', role: 'Conduce hasta la frontera', photo: 'dani.jpg' },
+  { name: 'Diego', role: 'Ayuda a traerla desde Sevilla', photo: 'diego.jpg' },
 ]
 
 export interface Expense {
