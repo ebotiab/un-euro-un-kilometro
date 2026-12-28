@@ -7,15 +7,15 @@ const largest = Math.max(...expenses.map(({ amount }) => amount))
 export function Expenses() {
   return (
     <ul className="grid gap-4">
-      {expenses.map(({ label, amount, pending }) => (
+      {expenses.map(({ label, amount, estimate }) => (
         <li key={label} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
           {label}
           <strong className="tabular-nums">
-            {pending ? text.upTo(formatEuros(amount)) : formatEuros(amount)}
+            {estimate ? text[estimate](formatEuros(amount)) : formatEuros(amount)}
           </strong>
           <progress
             aria-hidden="true"
-            className={`bar col-span-2 h-2.5 ${pending ? 'bar-stone-400' : 'bar-navy'}`}
+            className={`bar col-span-2 h-2.5 ${estimate === 'upTo' ? 'bar-stone-400' : 'bar-navy'}`}
             max={largest}
             value={amount}
           />

@@ -15,15 +15,15 @@ export const volunteers: Volunteer[] = [
 export interface Expense {
   label: string
   amount: number
-  /** Sin precio cerrado: la cifra es lo que queda para ello. */
-  pending?: boolean
+  /** `around`, cifra aproximada; `upTo`, sin precio: es lo que queda del objetivo para ello. */
+  estimate?: 'around' | 'upTo'
 }
 
-/** Estimaciones de diciembre de 2026. Suman el objetivo de la campaña. */
+/** Trenes y avión ya están gastados; el resto son estimaciones de diciembre de 2026. Suman el objetivo de la campaña. */
 export const expenses: Expense[] = [
   { label: 'Gasóleo', amount: 759 },
-  { label: 'Dos noches de alojamiento', amount: 363 },
-  { label: 'Trenes y avión', amount: 397 },
+  { label: 'Dos noches de alojamiento', amount: 200, estimate: 'around' },
+  { label: 'Trenes y avión', amount: 446 },
   { label: 'Peajes y viñetas', amount: 219 },
-  { label: 'Neumáticos de nieve, aduana y comidas', amount: 867, pending: true },
+  { label: 'Neumáticos de nieve, aduana y comidas', amount: 981, estimate: 'upTo' },
 ]

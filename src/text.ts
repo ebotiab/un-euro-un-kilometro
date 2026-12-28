@@ -29,5 +29,6 @@ export const text = {
   copy: 'Copiar',
   copied: 'Copiado',
   copyFailed: 'Cópialo a mano',
+  around: (amount: string) => `unos ${amount}`,
   upTo: (amount: string) => `hasta ${amount}`,
 } as const

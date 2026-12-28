@@ -58,9 +58,9 @@ export function Story({ news }: { news: string | null }) {
         <h2>A qué va cada euro</h2>
         <Expenses />
         <p className="text-stone-600">
-          Son estimaciones. Dos noches dormiremos en un alojamiento y el resto, en la ambulancia.
-          Los gastos del viaje los paga la fundación, y tu donativo los cubre. Si reunimos más, la
-          diferencia irá al{' '}
+          Lo de trenes y avión ya está gastado; el resto son estimaciones. Dos noches dormiremos en
+          un alojamiento y el resto, en la ambulancia. Los gastos del viaje los paga la fundación, y
+          tu donativo los cubre. Si reunimos más, la diferencia irá al{' '}
           <a href="https://wenearyou.org/proyectos/centro-ayuda-humanitaria-ucrania">
             centro de ayuda humanitaria
           </a>{' '}
