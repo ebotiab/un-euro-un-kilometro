@@ -11,7 +11,7 @@ interface DonateSectionProps {
 
 export function DonateSection({ amount, onAmountChange }: DonateSectionProps) {
   return (
-    <section id="donar" data-donate className="bg-gold text-navy">
+    <section id="donar" className="bg-gold text-navy">
       <div className="wrap grid gap-10 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
         <div>
           <h2>{text.howMany}</h2>

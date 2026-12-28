@@ -66,7 +66,7 @@ export function App() {
         <DonateSection amount={amount} onAmountChange={setAmount} />
       </main>
       <Footer />
-      <StickyDonate />
+      <StickyDonate after="recaudado" until="donar" />
     </>
   )
 }

@@ -42,18 +42,33 @@ test('copia el número de cuenta sin espacios', async ({ page, context }) => {
   )
 })
 
-test('en el móvil, el botón de donar aparece solo cuando hace falta', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(!isMobile, 'Solo existe en el móvil')
-  const donateLinks = page.getByRole('link', { name: text.donate })
-  await expect(donateLinks).toHaveCount(1)
-  await page.getByText('A qué va cada euro').scrollIntoViewIfNeeded()
-  await expect(donateLinks).toHaveCount(2)
-  await donateLinks.last().click()
-  await expect(page.getByRole('heading', { name: text.howMany })).toBeInViewport()
-  await expect(donateLinks).toHaveCount(1)
+test.describe('botón fijo del móvil', () => {
+  test.skip(({ isMobile }) => !isMobile, 'Solo existe en el móvil')
+
+  // Distintos altos: con la barra del navegador, la tarjeta puede asomar sin que se vea su botón.
+  for (const height of [500, 600, 660, 720, 850]) {
+    test(`no tapa la tarjeta en una pantalla de ${height} px de alto`, async ({ page }) => {
+      await page.setViewportSize({ width: 393, height })
+      const card = page.getByRole('complementary', { name: text.fundraising })
+      const donateLinks = page.getByRole('link', { name: text.donate })
+      await page.evaluate(() => new Promise((done) => setTimeout(done, 200)))
+      await expect(donateLinks).toHaveCount(1)
+      await card.getByRole('progressbar').scrollIntoViewIfNeeded()
+      await expect(donateLinks).toHaveCount(1)
+    })
+  }
+
+  test('aparece al pasar la tarjeta y se va al llegar a donar', async ({ page }) => {
+    const donateLinks = page.getByRole('link', { name: text.donate })
+    await page.getByText('A qué va cada euro').scrollIntoViewIfNeeded()
+    await expect(donateLinks).toHaveCount(2)
+    await donateLinks.last().click()
+    await expect(page.getByRole('heading', { name: text.howMany })).toBeInViewport()
+    await expect(donateLinks).toHaveCount(1)
+    await page.evaluate(() => window.scrollTo({ top: 1e6, behavior: 'instant' }))
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 200)))
+    await expect(donateLinks).toHaveCount(1)
+  })
 })
 
 test('cabe en la pantalla y es accesible', async ({ page }) => {

@@ -14,6 +14,7 @@ export function FundraisingCard({ campaign }: { campaign: Campaign }) {
   const { goal, raised, updatedAt } = campaign
   return (
     <aside
+      id="recaudado"
       aria-label={text.fundraising}
       className="grid gap-4 rounded-3xl bg-white p-6 shadow-card ring-1 ring-black/8 lg:sticky lg:top-6 lg:self-start"
     >
@@ -30,7 +31,7 @@ export function FundraisingCard({ campaign }: { campaign: Campaign }) {
         value={shareOfGoal(raised, goal)}
       />
       <p>{status(campaign)}</p>
-      <a className="button bg-gold text-navy hover:bg-gold-light" href="#donar" data-donate>
+      <a className="button bg-gold text-navy hover:bg-gold-light" href="#donar">
         {text.donate}
       </a>
       <ShareLink className="button bg-navy text-white hover:bg-navy-light">
