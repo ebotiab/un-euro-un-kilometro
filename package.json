@@ -1,0 +1,34 @@
+{
+  "name": "un-euro-un-kilometro",
+  "version": "1.0.0",
+  "description": "Portal de donaciones de la Fundación Near You para llevar una ambulancia a Ucrania",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc",
+    "check": "npm run lint && npm test && npm run build",
+    "actualizar": "node scripts/update-campaign.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/quicksand": "^6.0.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  }
+}
