@@ -1,5 +1,7 @@
 # Un euro, un kilómetro
 
+**Web: <https://ebotiab.github.io/un-euro-un-kilometro/>**
+
 Portal de donaciones de la [Fundación Near You](https://wenearyou.org) para llevar una ambulancia de Barcelona a la frontera de Ucrania. Cada euro recaudado hace avanzar la ambulancia un kilómetro en el mapa.
 
 La página no cobra ni guarda datos de nadie: enseña el Bizum y la cuenta de la fundación, y la cifra se actualiza a mano.
@@ -12,15 +14,13 @@ Desde el móvil o el ordenador, sin tocar código:
 2. Escribe el total acumulado y, si quieres, los donantes y una novedad.
 3. La página se publica sola en un par de minutos.
 
-## Abrir la web al público
+## Publicación
 
-Mientras no se haga esto, las comprobaciones se pasan pero la web no se publica:
+Cada cambio en `main` pasa las comprobaciones y, si todo va bien, se publica en GitHub Pages. Si algo falla, sigue en pie la versión anterior. `main` no se puede borrar ni reescribir.
 
-1. En **Settings → Pages**, elige **GitHub Actions** como origen.
-2. En **Settings → Secrets and variables → Actions → Variables**, crea `PUBLICAR` con el valor `true`.
-3. Lanza **Actualizar lo recaudado** o sube cualquier cambio.
+Para dejar de publicar, borra la variable `PUBLICAR` en **Settings → Secrets and variables → Actions → Variables**. Para retirar la web, usa **Unpublish site** en **Settings → Pages**.
 
-## Añadir las fotos
+## Cambiar las fotos
 
 1. Recorta cada foto en cuadrado (640 × 640 px, `.jpg` o `.webp`), quítale los datos de ubicación y guárdala en `public/voluntarios/`.
 2. Pon el nombre del archivo en `photo`, dentro de `src/story/content.ts`.
@@ -51,7 +51,11 @@ React 19, TypeScript, Tailwind CSS 4 y Vite. Oxlint y Oxfmt para el código, Vit
 | `e2e/`          | Pruebas de navegador, en ordenador y en móvil                   |
 | `scripts/`      | Prerenderizado y actualización de lo recaudado                  |
 
-Las pruebas unitarias están junto al código que prueban. Cada cambio en `main` pasa las comprobaciones antes de publicarse en GitHub Pages.
+Las pruebas unitarias están junto al código que prueban.
+
+### Con Claude Code u otros agentes
+
+[AGENTS.md](AGENTS.md) recoge el objetivo, los límites y las convenciones del proyecto. Hay dos skills en `.agents/skills/`: `actualizar-la-campana` y `publicar-un-cambio`.
 
 ## Créditos
 
