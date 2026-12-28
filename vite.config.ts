@@ -3,12 +3,9 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-// Dirección pública de la web, para compartirla y para la imagen que enseña WhatsApp. Vercel dice
-// cuál es su dominio de producción; SITE_URL manda sobre él y sirve para cualquier otro alojamiento.
-const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const siteUrl =
-  process.env.SITE_URL ??
-  (vercelDomain ? `https://${vercelDomain}/` : 'https://ebotiab.github.io/un-euro-un-kilometro/')
+// Dirección pública de la web, para compartirla y para la imagen que enseña WhatsApp. El CI la
+// calcula (.github/workflows/ci.yml); con un dominio propio basta con cambiar SITE_URL allí.
+const siteUrl = process.env.SITE_URL ?? 'https://ebotiab.github.io/un-euro-un-kilometro/'
 
 const contentSecurityPolicy = [
   "default-src 'none'",
