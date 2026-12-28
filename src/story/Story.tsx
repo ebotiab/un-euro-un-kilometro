@@ -49,8 +49,9 @@ export function Story({ news }: { news: string | null }) {
         <h2>A qué va cada euro</h2>
         <Expenses />
         <p className="text-stone-600">
-          Son estimaciones del 24 de diciembre de 2026. Los gastos del viaje los paga la fundación,
-          y tu donativo los cubre. Si reunimos más, la diferencia irá al{' '}
+          Son estimaciones. Dos noches dormiremos en un alojamiento y el resto, en la ambulancia.
+          Los gastos del viaje los paga la fundación, y tu donativo los cubre. Si reunimos más, la
+          diferencia irá al{' '}
           <a href="https://wenearyou.org/proyectos/centro-ayuda-humanitaria-ucrania">
             centro de ayuda humanitaria
           </a>{' '}
