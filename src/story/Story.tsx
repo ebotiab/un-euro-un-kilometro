@@ -30,9 +30,18 @@ export function Story({ news }: { news: string | null }) {
           Te pedimos un euro por cada kilómetro. En el mapa, la línea dorada avanza con cada
           donativo.
         </p>
+      </section>
+
+      <section>
+        <h2>Tercer viaje, cuarta ambulancia</h2>
         <p>
-          Ya lo hicimos una vez, con dos ambulancias. Hubo una avería cerca de Chamonix, frenos
-          recalentados en los Alpes y otra avería en la nieve, y{' '}
+          Near You ya ha hecho dos viajes como este y ha entregado tres ambulancias. Con esta serán
+          cuatro. Las dona la Fundación SSG, de Sevilla, y Near You se ocupa de llevarlas hasta la
+          frontera y entregarlas a sus contactos en Ucrania.
+        </p>
+        <p>
+          En el último viaje fueron dos. Hubo una avería cerca de Chamonix, frenos recalentados en
+          los Alpes y otra avería en la nieve, y{' '}
           <a href="https://wenearyou.org/noticias/camino-a-ucrania-dos-ambulancias">
             las dos llegaron
           </a>
