@@ -35,6 +35,14 @@ export function parseCampaign(data: unknown): Campaign {
   return { goal, raised, donors, updatedAt, news }
 }
 
+/**
+ * Suma los donativos con tarjeta a los que se apuntan a mano. No toca el número de donantes: los de
+ * Bizum y transferencia no se saben siempre, y contar solo a los otros engañaría.
+ */
+export function addDonations(campaign: Campaign, total: number): Campaign {
+  return { ...campaign, raised: Math.round((campaign.raised + total) * 100) / 100 }
+}
+
 /** Parte del objetivo que cubre una cantidad, entre 0 y 1. */
 export function shareOfGoal(amount: number, goal: number): number {
   return Math.min(1, amount / goal)

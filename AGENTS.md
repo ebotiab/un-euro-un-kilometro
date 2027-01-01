@@ -21,8 +21,10 @@ es el dinero, se fíe y sepa donar. Un cambio está terminado cuando:
 - **Un cambio en `main` se publica solo.** Pide permiso antes de fusionar o subir a `main`.
 - No cambies el Bizum, la cuenta, el concepto ni el objetivo sin que lo pida el responsable y sin
   comprobarlo en la web oficial.
-- La página no cobra, no usa cookies ni guarda datos, y no carga nada de otros dominios. La política
-  de seguridad (`vite.config.ts`) lo impide: no la relajes.
+- La página no cobra, no usa cookies ni guarda datos, y no carga nada de otros dominios, salvo la
+  lista de donativos con tarjeta (`src/live/live.json`). La política de seguridad (`vite.config.ts`)
+  impide lo demás: no la relajes.
+- De quien dona solo se publica lo que escribe para la web. El correo no sale de Stripe.
 - No inventes cifras, citas ni hechos del viaje. Lo que no conste, pregúntalo.
 - No quites ni debilites una prueba para que pase.
 
@@ -34,6 +36,7 @@ es el dinero, se fíe y sepa donar. Un cambio está terminado cuando:
 | Llevar un cambio a la web          | Skill `publicar-un-cambio`                          |
 | Tarjeta, validación, actualización | `src/campaign/`                                     |
 | Importes, desgravación, pago       | `src/donate/`                                       |
+| Tarjeta y donativos al momento     | `src/live/` y `server/` (empieza por su README)     |
 | Mapa y ruta                        | `src/map/` (`map.json` son trazados: no lo edites)  |
 | Historia, voluntarios y gastos     | `src/story/`                                        |
 | Textos y formato                   | `src/text.ts`, `src/lib/format.ts`                  |

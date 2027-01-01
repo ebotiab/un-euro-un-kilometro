@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       total:
-        description: Total recaudado hasta ahora, en euros (por ejemplo 350,50)
+        description: Total por Bizum y transferencia, en euros, sin los pagos con tarjeta de la web (por ejemplo 350,50)
         required: true
       donantes:
         description: Número de donantes. Vacío para dejar el que hay

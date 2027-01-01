@@ -10,6 +10,9 @@ description: >-
 El total es el acumulado que confirma la fundación, no lo que ha entrado hoy. Si no está claro cuál
 de los dos te dan, o si el nuevo es menor que el publicado, pregunta antes de seguir.
 
+Si la tarjeta está encendida (`src/live/live.json`), el total que se apunta es el de Bizum y
+transferencias: los pagos con tarjeta de la web se suman solos. Pregunta si el que te dan los incluye.
+
 1. Mira lo publicado en `src/campaign/campaign.json`.
 2. La novedad es pública: máximo 280 caracteres, sin nombres de donantes ni datos del vehículo. En
    blanco se conserva la anterior.

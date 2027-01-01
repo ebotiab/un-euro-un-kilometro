@@ -20,6 +20,12 @@ export const text = {
   missing: (amount: string) => `Faltan ${amount}.`,
   goalReached: '¡Objetivo cumplido!',
   updated: (date: string) => `Actualizado el ${date}.`,
+  updatedLive: (date: string) =>
+    `Los donativos con tarjeta salen al momento. El resto, hasta el ${date}.`,
+  latestDonations: 'Últimos donativos con tarjeta',
+  anonymous: 'Anónimo',
+  seeMore: 'Ver más',
+  donateByCard: (amount: string) => `Donar ${amount} con tarjeta`,
   latestNews: 'Última novedad',
   map: 'Mapa de la ruta de Barcelona a la frontera de Ucrania',
   howMany: '¿Cuántos kilómetros te apuntas?',

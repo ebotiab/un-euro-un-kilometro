@@ -5,6 +5,7 @@ import data from '../src/campaign/campaign.json' with { type: 'json' }
 import { formatEuros } from '../src/lib/format.ts'
 import { payment } from '../src/donate/payment.ts'
 import { text } from '../src/text.ts'
+import { mockDonations } from './live.ts'
 
 test.beforeEach(async ({ page }) => {
   const problems: string[] = []
@@ -12,6 +13,7 @@ test.beforeEach(async ({ page }) => {
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(message.text())
   })
+  await mockDonations(page, { total: 0, count: 0, latest: [] })
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.title)
   expect(problems).toEqual([])

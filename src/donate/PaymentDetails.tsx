@@ -26,7 +26,11 @@ function Detail({ label, value, copyLabel, children }: DetailProps) {
 export function PaymentDetails() {
   return (
     <dl className="divide-y divide-stone-200 rounded-3xl bg-white px-6 py-1">
-      <Detail label="Concepto, en los dos casos" value={payment.concept} copyLabel="el concepto">
+      <Detail
+        label="Concepto, para Bizum y transferencia"
+        value={payment.concept}
+        copyLabel="el concepto"
+      >
         Así sabemos que tu donativo es para este viaje. Añade tu nombre si cabe.
       </Detail>
       <Detail

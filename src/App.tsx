@@ -1,17 +1,19 @@
 import { useState } from 'react'
 
 import data from './campaign/campaign.json'
-import { parseCampaign, shareOfGoal } from './campaign/campaign.ts'
+import { addDonations, parseCampaign, shareOfGoal } from './campaign/campaign.ts'
 import { FundraisingCard } from './campaign/FundraisingCard.tsx'
 import { ShareLink } from './campaign/ShareLink.tsx'
 import { DonateSection } from './donate/DonateSection.tsx'
 import { defaultAmount } from './donate/payment.ts'
 import { StickyDonate } from './donate/StickyDonate.tsx'
+import { useDonations } from './live/useDonations.ts'
 import { RouteMap } from './map/RouteMap.tsx'
 import { Story } from './story/Story.tsx'
 import { text } from './text.ts'
 
-const campaign = parseCampaign(data)
+const published = parseCampaign(data)
+const live = import.meta.env.VITE_LIVE
 
 function Header() {
   return (
@@ -36,8 +38,10 @@ function Footer() {
           {text.foundation}, CIF G21897772. <a href="https://wenearyou.org">wenearyou.org</a>
         </p>
         <p>
-          La cifra se actualiza a mano con lo que llega a la cuenta de la fundación con el concepto
-          UCRANIA, así que tu donativo puede tardar en aparecer.
+          {live && 'Los donativos con tarjeta se suman solos. '}
+          {live ? 'Los de Bizum y transferencia se suman' : 'La cifra se actualiza'} a mano con lo
+          que llega a la cuenta de la fundación con el concepto UCRANIA, así que tu donativo puede
+          tardar en aparecer.
         </p>
         <p>
           Mapa: Natural Earth. Ruta: © colaboradores de{' '}
@@ -50,6 +54,8 @@ function Footer() {
 
 export function App() {
   const [amount, setAmount] = useState<number>(defaultAmount)
+  const donations = useDonations(live?.donationsUrl)
+  const campaign = addDonations(published, donations?.total ?? 0)
   const { raised, goal, news } = campaign
   return (
     <>
@@ -59,11 +65,11 @@ export function App() {
           <h1 className="lg:col-span-2 lg:max-w-[20em]">{text.title}</h1>
           <RouteMap done={shareOfGoal(raised, goal)} next={shareOfGoal(raised + amount, goal)} />
           <div className="lg:row-span-2">
-            <FundraisingCard campaign={campaign} />
+            <FundraisingCard campaign={campaign} donations={donations} />
           </div>
           <Story news={news} />
         </div>
-        <DonateSection amount={amount} onAmountChange={setAmount} />
+        <DonateSection paymentLink={live?.paymentLink} amount={amount} onAmountChange={setAmount} />
       </main>
       <Footer />
       <StickyDonate after="recaudado" until="donar" />

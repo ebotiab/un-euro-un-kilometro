@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { expenses } from '../story/content.ts'
 import data from './campaign.json'
-import { parseCampaign, shareOfGoal } from './campaign.ts'
+import { addDonations, parseCampaign, shareOfGoal } from './campaign.ts'
 
 const valid = { goal: 2605, raised: 0, donors: 0, updatedAt: null, news: null }
 
@@ -28,6 +28,10 @@ describe('parseCampaign', () => {
   ])('rechaza %j', (invalid, message) => {
     expect(() => parseCampaign(invalid)).toThrow(message)
   })
+})
+
+it('suma los donativos con tarjeta sin perder céntimos', () => {
+  expect(addDonations({ ...valid, raised: 0.1 }, 0.2).raised).toBe(0.3)
 })
 
 describe('shareOfGoal', () => {

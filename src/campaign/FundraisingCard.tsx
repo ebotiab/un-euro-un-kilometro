@@ -1,5 +1,7 @@
 import { formatDay, formatEuros } from '../lib/format.ts'
 import { text } from '../text.ts'
+import type { LiveDonations } from '../live/donations.ts'
+import { DonorList } from '../live/DonorList.tsx'
 import { type Campaign, shareOfGoal } from './campaign.ts'
 import { ShareLink } from './ShareLink.tsx'
 
@@ -10,8 +12,15 @@ function status({ goal, raised, donors }: Campaign): string {
 }
 
 /** Lo recaudado y los botones para donar y compartir. En pantallas anchas acompaña al bajar. */
-export function FundraisingCard({ campaign }: { campaign: Campaign }) {
+export function FundraisingCard({
+  campaign,
+  donations,
+}: {
+  campaign: Campaign
+  donations: LiveDonations | null
+}) {
   const { goal, raised, updatedAt } = campaign
+  const updated = donations ? text.updatedLive : text.updated
   return (
     <aside
       id="recaudado"
@@ -39,8 +48,9 @@ export function FundraisingCard({ campaign }: { campaign: Campaign }) {
       </ShareLink>
       <p className="text-[15px] text-stone-600">
         El dinero llega directamente a la cuenta de la fundación.
-        {updatedAt && ` ${text.updated(formatDay(updatedAt))}`}
+        {updatedAt && ` ${updated(formatDay(updatedAt))}`}
       </p>
+      {donations && <DonorList donations={donations} />}
     </aside>
   )
 }
